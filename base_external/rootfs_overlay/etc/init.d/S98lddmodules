@@ -7,6 +7,9 @@ case "$1" in
     module_load faulty
     # Add any other modules required for the assignment
     modprobe hello
+
+    #load aesdchar module
+    aesdchar_load
     ;;
   stop)
     echo "Unloading LDD modules..."
@@ -14,6 +17,9 @@ case "$1" in
     module_unload faulty
 
     rmmod hello
+
+    #load aesdchar module
+    aesdchar_unload
     ;;
   *)
     echo "Usage: $0 {start|stop}"
